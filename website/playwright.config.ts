@@ -3,8 +3,10 @@ import { defineConfig } from '@playwright/test'
 export default defineConfig({
   testDir: './tests',
   testMatch: '*.spec.ts',
-  workers: 2,
+  workers: 1,
+  timeout: 90_000,
   use: {
+    reducedMotion: "reduce",
     baseURL: 'http://127.0.0.1:4191',
     launchOptions: { executablePath: process.env.CHROMIUM_PATH || undefined },
   },

@@ -10,7 +10,7 @@ const config = {
 const levels = [25,50,75,100]
 const notificationRows = ['media','ring','alarm','call'] as const
 const settings = [...notificationRows, 'percent', 'mute'] as const
-const settingName = {media:'Media', ring:'Ring', alarm:'Alarm', call:'Call', percent:'Percentages', mute:'Mute buttons'}
+const settingName = {media:'Media', ring:'Ring', alarm:'Alarm', call:'Call', percent:'Compact percentage', mute:'Mute buttons'}
 const defaultOptions = {media:true,ring:true,alarm:true,call:true,percent:true,mute:true}
 const fill = (value: number) => ({ '--fill': value + '%' } as CSSProperties)
 

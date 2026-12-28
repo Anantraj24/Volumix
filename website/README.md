@@ -26,6 +26,7 @@ For browser tests, use `npx playwright install chromium` (or set `CHROMIUM_PATH`
 - `src/style.css`: colour tokens, spacing and responsive layouts.
 - `src/release.ts`: GitHub stable release endpoint and immediate fallback. Only trusted stable APK URLs from the exact repository are accepted. Split, debug and unstable builds are rejected; a universal file wins when available. A validated response is cached for 12 hours; timeouts, invalid data and rate limits retain the fallback. After changing the fallback, run `npm run qr` to regenerate its QR. New release URLs get matching QR codes at runtime.
 - `scripts/metadata.mjs`: canonical, social metadata, robots and sitemap for a verified production origin.
+- `scripts/prerender.mjs`: writes the React page into static HTML; interactive controls hydrate on load.
 
 ## Deploy on Vercel
 

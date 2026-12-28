@@ -59,9 +59,14 @@ export async function latestRelease(signal: AbortSignal): Promise<Release> {
   try {
     if (Number(localStorage.getItem(backoffKey)) > Date.now()) return fallback
   } catch { /* storage is optional */ }
+  const request = new AbortController()
+  const cancel = () => request.abort()
+  if (signal.aborted) return fallback
+  signal.addEventListener('abort', cancel, { once: true })
+  const deadline = setTimeout(cancel, 4500)
   try {
     const res = await fetch(releaseApi, {
-      signal: AbortSignal.any([signal, AbortSignal.timeout(4500)]),
+      signal: request.signal,
       headers: { Accept: 'application/vnd.github+json' },
       credentials: 'omit',
     })
@@ -77,5 +82,8 @@ export async function latestRelease(signal: AbortSignal): Promise<Release> {
     if (!release) return fallback
     try { localStorage.setItem(cacheKey, JSON.stringify({ at: Date.now(), source })) } catch { /* storage is optional */ }
     return release
-  } catch { return fallback }
+  } catch { return fallback } finally {
+    clearTimeout(deadline)
+    signal.removeEventListener('abort', cancel)
+  }
 }
