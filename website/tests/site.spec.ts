@@ -160,7 +160,11 @@ test('touch slider and gallery swipe, landscape and zoom',async({browser})=>{
     await expect(gallery.getByText('Quick Controls',{exact:true})).toBeVisible()
     await page.setViewportSize({width:844,height:390})
     expect(await page.locator('html').evaluate(el=>el.scrollWidth)).toBeLessThanOrEqual(844)
-    await page.evaluate(()=>document.body.style.zoom='2')
-    expect(await page.locator('html').evaluate(el=>el.scrollWidth)).toBeLessThanOrEqual(844)
+    // A 200% desktop zoom yields half the CSS viewport width.
+    await page.setViewportSize({width:422,height:390})
+    expect(await page.locator('html').evaluate(el=>el.scrollWidth)).toBeLessThanOrEqual(422)
+    await client.send('Emulation.setPageScaleFactor',{pageScaleFactor:2})
+    expect(await page.evaluate(()=>window.visualViewport?.scale)).toBe(2)
+    expect(await page.locator('html').evaluate(el=>el.scrollWidth)).toBeLessThanOrEqual(422)
   } finally {await context.close()}
 })
